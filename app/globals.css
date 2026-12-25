@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* Marque design tokens. White paper, ballpoint blue for resumes, kumkum
+ * red for biodata. Set in Anek, an Indian family that covers Latin,
+ * Devanagari and Gujarati. */
+@theme {
+  --color-background: #ffffff;
+  --color-surface: #f2f4f9;
+  --color-surface-2: #e4e8f1;
+  --color-foreground: #14171f;
+  --color-muted: #565e70;
+  --color-border-subtle: #d8dde8;
+  --color-danger: #b42318;
+
+  --color-accent: #2440d8;
+  --color-accent-strong: #1a30ab;
+  --color-accent-soft: #e6eafc;
+  --color-kumkum: #a3183f;
+  --color-kumkum-strong: #7f0f2f;
+  --color-kumkum-soft: #fbe8ed;
+
+  --font-sans: var(--f-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--f-anek), var(--f-devanagari), var(--f-gujarati),
+    ui-sans-serif, sans-serif;
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-top: 88px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(36 64 216 / 20%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* Headlines: Anek, slightly condensed, tight */
+  .type-hero,
+  .type-title {
+    font-family: var(--font-display);
+    font-weight: 680;
+    font-stretch: 92%;
+    text-wrap: balance;
+  }
+  .type-hero {
+    font-size: clamp(2.9rem, 6.6vw, 5.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+  .type-title {
+    font-size: clamp(2rem, 3.9vw, 3.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+
+  /* A sheet of paper lying on the desk */
+  .sheet {
+    background: #ffffff;
+    box-shadow:
+      0 0 0 1px rgb(20 23 31 / 7%),
+      0 1px 2px rgb(20 23 31 / 8%),
+      0 18px 40px -18px rgb(20 23 31 / 30%);
+  }
+
+  .prose-page h2 {
+    margin-top: 2.25rem;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  .prose-page p,
+  .prose-page li {
+    margin-top: 0.75rem;
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+  .prose-page ul {
+    padding-left: 1.2rem;
+    list-style: disc;
+  }
+  .prose-page a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* The sheet size matches A4_WIDTH x A4_HEIGHT in lib/doc/paginate.ts, so
+ * page breaks in the PDF land exactly where the preview shows them. */
+@page {
+  size: 794px 1122px;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
